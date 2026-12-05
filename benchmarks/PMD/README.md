@@ -60,7 +60,7 @@ python3 benchmarks/PMD/scripts/convert_pmd_to_benchmark.py \
     --output benchmarks/PMD/findings/pmd-findings.json
 ```
 
-Self-test: `python3 benchmarks/PMD/scripts/convert_pmd_to_benchmark.py --test`.
+Run the converter unit tests with `python3 benchmarks/PMD/scripts/test_convert_pmd_to_benchmark.py`.
 
 ### 3. Submit to the benchmark
 

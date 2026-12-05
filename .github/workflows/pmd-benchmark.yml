@@ -38,6 +38,9 @@ jobs:
           # Do not leave a token in .git/config while the build and PMD run.
           persist-credentials: false
 
+      - name: Run PMD converter unit tests
+        run: python3 benchmarks/PMD/scripts/test_convert_pmd_to_benchmark.py
+
       # ------------------------------------------------------------------
       # 2. Set up Java (needed by both PMD and VulnerableApp)
       # ------------------------------------------------------------------
@@ -137,7 +140,6 @@ jobs:
       # ------------------------------------------------------------------
       - name: Convert PMD report
         run: |
-          python3 benchmarks/PMD/scripts/convert_pmd_to_benchmark.py --test
           python3 benchmarks/PMD/scripts/convert_pmd_to_benchmark.py \
             --input  benchmarks/PMD/pmd-raw-report.json \
             --output "$FINDINGS_FILE"
