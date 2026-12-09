@@ -35,6 +35,18 @@ jobs:
         run: |
           pytest benchmarks/Wapiti/scripts/ -v
 
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Build VulnerableApp image from branch
+        run: |
+          chmod +x gradlew
+          ./gradlew jibDockerBuild -Djib.to.image=sasanlabs/owasp-vulnerableapp:latest
+
       - name: Start VulnerableApp Stack
         run: |
           docker compose -f docker-compose.without_llm.yml up -d
